@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reddit TV Player</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <h1>Reddit TV Player</h1>
+        <p>Enter a subreddit and play video posts inline.</p>
+      </header>
+
+      <form id="subreddit-form" class="controls" autocomplete="off">
+        <label for="subreddit-input">Subreddit</label>
+        <div class="row">
+          <span class="prefix">r/</span>
+          <input
+            id="subreddit-input"
+            name="subreddit"
+            type="text"
+            placeholder="videos"
+            value="videos"
+            required
+            pattern="[A-Za-z0-9_]+"
+          />
+          <label for="sort-input" class="sort-label">Sort</label>
+          <select id="sort-input" name="sort">
+            <option value="hot">hot</option>
+            <option value="new">new</option>
+            <option value="top">top</option>
+            <option value="rising">rising</option>
+            <option value="controversial">controversial</option>
+            <option value="mixed">mixed</option>
+          </select>
+          <label for="autoplay-next-input" class="toggle">
+            <input id="autoplay-next-input" type="checkbox" checked />
+            Auto play next
+          </label>
+          <button type="submit">Load</button>
+        </div>
+      </form>
+
+      <section class="player-wrap">
+        <video id="player" controls autoplay muted playsinline></video>
+        <iframe
+          id="embed-player"
+          class="is-hidden"
+          title="Embedded video player"
+          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+          allowfullscreen
+        ></iframe>
+      </section>
+
+      <section class="meta">
+        <h2 id="title">No video loaded</h2>
+        <p id="info">Load a subreddit to begin.</p>
+        <div class="actions">
+          <button id="prev" type="button">Previous</button>
+          <button id="next" type="button">Next</button>
+        </div>
+      </section>
+
+      <section class="list-wrap">
+        <h3>Video Queue</h3>
+        <ul id="queue"></ul>
+      </section>
+
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </main>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
